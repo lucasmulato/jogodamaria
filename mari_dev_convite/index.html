@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090308">
+  <meta name="description" content="Mari Dev apresenta uma aventura interativa em pixel art.">
+  <title>Mari Dev.exe — Convite Interativo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt"></div><div class="cursor-glow" id="cursorGlow"></div>
+  <header class="topbar"><a href="#home" class="logo">♥ MARI<span>DEV</span><small>.EXE</small></a><div class="top-actions"><span class="status"><i></i> SYSTEM ONLINE</span><button id="soundToggle" class="icon-btn" aria-label="Som">♫</button></div></header>
+  <main>
+    <section id="home" class="screen home">
+      <div class="hero-copy"><p class="kicker">✦ CONVITE INTERATIVO / BUILD 2.0 ✦</p><h1>UMA AVENTURA<br><em>FEITA DE ESCOLHAS</em></h1><p class="intro">Você foi selecionado para uma experiência secreta.<br>Explore, descubra os segredos e chegue ao portal.</p></div>
+      <div class="hero-scene">
+        <div class="planet-ring ring-a"></div><div class="planet-ring ring-b"></div><div class="neon-heart">♥</div><div class="blackhole"></div>
+        <div class="hero-spark s-a">✦</div><div class="hero-spark s-b">♡</div><div class="hero-spark s-c">✧</div>
+        <div class="hero-characters"><span class="hero-player">🕷️</span><span class="hero-companion">🎀</span></div>
+        <div class="speech left">MARI DEV<br><b>TE CHAMA PARA JOGAR.</b></div><div class="speech right">SUAS ESCOLHAS.<br><b>SEU FINAL.</b></div>
+      </div>
+      <button id="beginBtn" class="main-button"><span>♥</span> INICIAR JOGO <span>♥</span></button><p class="micro">TOQUE PARA COMEÇAR · USE FONES PARA UMA EXPERIÊNCIA MELHOR</p>
+      <div class="feature-strip"><span>✦ PIXEL ART</span><span>♥ MISSÕES SECRETAS</span><span>✧ FINAIS DIFERENTES</span></div>
+    </section>
+
+    <section id="journey" class="screen journey hidden">
+      <div class="progress-head"><span id="stepCounter">FASE 01 / 10</span><span id="progressText">10%</span></div><div class="progress"><i id="progressBar"></i></div>
+      <article class="mission-panel">
+        <div class="mission-top"><span id="stepEyebrow">✦ 01. IDENTIFICAÇÃO ✦</span><span class="live-dot">● LIVE</span></div>
+        <h2 id="stepTitle">PLAYER 01</h2><p id="stepQuestion" class="question">Qual é o seu nome?</p>
+        <div id="stepContent" class="step-content"></div>
+        <div class="mission-actions"><button id="backBtn" class="secondary-button">← VOLTAR</button><button id="nextBtn" class="main-button">CONTINUAR →</button></div>
+      </article>
+      <p class="autosave">♥ PROGRESSO SALVO AUTOMATICAMENTE NESTE APARELHO</p>
+    </section>
+
+    <section id="difficulty" class="screen hidden difficulty-screen">
+      <p class="kicker">✦ PREPARAÇÃO DA ÚLTIMA FASE ✦</p><h2>ESCOLHA A DIFICULDADE</h2><p class="question">Os guardiões do portal não vão facilitar.</p>
+      <div class="difficulty-options">
+        <button class="difficulty-card" data-level="easy"><span>♡</span><b>FÁCIL</b><small>Mais vidas · inimigos lentos</small></button>
+        <button class="difficulty-card active" data-level="normal"><span>♥</span><b>MÉDIO</b><small>Desafio equilibrado</small></button>
+        <button class="difficulty-card" data-level="hard"><span>☠</span><b>DIFÍCIL</b><small>Menos vidas · inimigos rápidos</small></button>
+      </div>
+      <button id="launchGame" class="main-button">ENTRAR NA FASE FINAL →</button>
+    </section>
+
+    <section id="final" class="screen final-screen hidden">
+      <p class="kicker">✦ FASE 11 — BATALHA PELO PORTAL ✦</p><h2>NÃO DEIXE ELE CHEGAR!</h2>
+      <p class="question">Desvie dos guardiões, salte as armadilhas e alcance o portal.</p>
+      <div class="game-hud"><span>♥ VIDAS <b id="lives">3</b></span><span>⏱ <b id="timer">00:45</b></span><span>✦ <b id="score">0</b></span></div>
+      <canvas id="gameCanvas" width="760" height="340" aria-label="Jogo de plataforma: desvie dos inimigos e alcance o portal"></canvas>
+      <div class="mobile-controls"><button id="leftBtn" class="control-button">◀</button><button id="jumpBtn" class="control-button jump">PULAR ↑</button><button id="rightBtn" class="control-button">▶</button></div>
+      <p class="micro">SETAS / ESPAÇO NO PC · BOTÕES NO CELULAR</p>
+      <div class="game-tip">DICA: os guardiões patrulham a plataforma. Pule no momento certo!</div>
+    </section>
+  </main>
+
+  <div id="resultOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="result-card" id="resultCard"><div class="result-icon" id="resultIcon">♥</div><p class="kicker" id="resultKicker">MISSÃO CONCLUÍDA</p><h2 id="resultTitle">VOCÊ CONSEGUIU!</h2><p id="resultText"></p><div id="resultExtra"></div><button id="resultAction" class="main-button">CONTINUAR</button></div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <footer>© MARI DEV.EXE <span>·</span> BUILT WITH ♥ AND PIXELS</footer>
+  <script src="script.js"></script>
+</body></html>
