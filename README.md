@@ -61,3 +61,20 @@ Para testar como celular no computador, use a visualização responsiva/DevTools
 ## Observação
 
 O áudio é gerado pelo navegador e só toca depois que a pessoa ativa o botão de som. A fonte pixelada é carregada do Google Fonts; sem internet, usa uma fonte alternativa.
+
+## Envio das respostas por e-mail
+
+Ao chegar na tela **MISSÃO FINALIZADA**, o jogo envia o resumo completo das escolhas (nome, signo, clima/plano, ideia/atividade, dia ou noite, item do baú, data e horário agendados, dificuldade, vidas e tempo restantes, estrelas coletadas e data/hora do envio) para o endereço de destino.
+
+O envio usa o FormSubmit, sem backend próprio. A URL fica na constante `FORMSUBMIT_ENDPOINT` em `script.js`. **O valor atual é um placeholder (`ALIAS_PENDENTE`)** — substitua pelo alias real fornecido após a ativação e publique essa alteração. O endereço de destino não fica registrado neste repositório.
+
+### Ativação necessária (uma vez)
+
+O FormSubmit exige confirmação do destinatário: na **primeira** entrega ele envia um e-mail de confirmação para a caixa de destino. A Maria deve abrir esse e-mail e clicar no link para confirmar. Só depois disso os próximos envios começam a chegar.
+
+1. Substituir o placeholder pelo alias real e publicar.
+2. O Lucas faz uma jogada completa no site publicado (com um nome de teste diferente) até **MISSÃO FINALIZADA** para disparar o e-mail de ativação.
+3. A Maria clica no link de confirmação recebido.
+4. A partir daí, cada jogada concluída com escolhas diferentes envia o resumo; a tela mostra a linha discreta `Respostas enviadas ✉`.
+
+O jogo evita duplicatas: o mesmo conjunto de escolhas é enviado no máximo uma vez por navegador (marcador em `localStorage`, gravado somente após sucesso). Se a conexão falhar, nada alarmante aparece: o resumo permanece na tela e surge um botão discreto **copiar respostas**, que copia tudo como texto para envio manual.
